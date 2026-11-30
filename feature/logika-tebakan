@@ -1,0 +1,12 @@
+import random
+
+def buat_angka_rahasia():
+    return random.randint(1, 100)
+
+def cek_tebakan(tebakan, angka_rahasia):
+    if tebakan == angka_rahasia:
+        return "benar"
+    elif tebakan < angka_rahasia:
+        return "kecil"
+    else:
+        return "besar"
