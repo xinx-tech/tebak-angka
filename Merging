@@ -1,0 +1,123 @@
+import random
+
+def menu_utama():
+    print("\n==============================")
+    print("       GAME TEBAK ANGKA")
+    print("==============================")
+    print("1. Mulai Game")
+    print("2. Cara Bermain")
+    print("3. Keluar")
+    print("==============================")
+
+
+def cara_bermain():
+    print("\n=== CARA BERMAIN ===")
+    print("Komputer akan memilih angka dari 1-100.")
+    print("Kamu harus menebak angka tersebut.")
+    print("Kamu memiliki 7 kali percobaan.")
+    print("Komputer akan memberi petunjuk")
+    print("apakah tebakan terlalu besar atau kecil.")
+
+
+def buat_angka_rahasia():
+    return random.randint(1, 100)
+
+
+def cek_tebakan(tebakan, angka_rahasia):
+    if tebakan == angka_rahasia:
+        return "benar"
+    elif tebakan < angka_rahasia:
+        return "kecil"
+    else:
+        return "besar"
+
+
+def hitung_skor(sisa_percobaan):
+    return sisa_percobaan * 10
+
+
+def tampilkan_hasil(percobaan, skor):
+    print("Jumlah percobaan:", percobaan)
+    print("Skor kamu:", skor)
+
+
+def input_angka(prompt):
+    while True:
+        try:
+            angka = int(input(prompt))
+
+            if 1 <= angka <= 100:
+                return angka
+            else:
+                print("Masukkan angka antara 1-100!")
+
+        except ValueError:
+            print("Input harus berupa angka!")
+
+
+def bermain_lagi():
+    jawaban = input("Mau bermain lagi? (y/n): ").lower()
+    return jawaban == "y"
+
+
+def mulai_game():
+    angka_rahasia = buat_angka_rahasia()
+    percobaan = 0
+    maksimal_percobaan = 7
+
+    print("\n=== GAME TEBAK ANGKA ===")
+    print("Tebak angka dari 1 sampai 100!")
+    print("Kamu memiliki 7 kali percobaan.")
+
+    while percobaan < maksimal_percobaan:
+        tebakan = input_angka("Masukkan tebakan kamu: ")
+        percobaan += 1
+
+        hasil = cek_tebakan(tebakan, angka_rahasia)
+
+        if hasil == "benar":
+            print("\nSelamat! Tebakan kamu benar!")
+            skor = hitung_skor(
+                maksimal_percobaan - percobaan + 1
+            )
+            tampilkan_hasil(percobaan, skor)
+            return
+
+        elif hasil == "kecil":
+            print("Tebakan terlalu kecil!")
+
+        else:
+            print("Tebakan terlalu besar!")
+
+    print("\nKesempatan habis!")
+    print("Angka rahasianya adalah:", angka_rahasia)
+    tampilkan_hasil(percobaan, 0)
+
+
+def main():
+    while True:
+        menu_utama()
+        pilihan = input("Pilih menu (1-3): ")
+
+        if pilihan == "1":
+            mulai_game()
+
+            if bermain_lagi():
+                continue
+            else:
+                print("\nTerima kasih telah bermain!")
+                break
+
+        elif pilihan == "2":
+            cara_bermain()
+
+        elif pilihan == "3":
+            print("\nTerima kasih telah bermain!")
+            break
+
+        else:
+            print("\nPilihan tidak valid, silakan coba lagi.")
+
+
+if __name__ == "__main__":
+    main()
