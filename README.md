@@ -165,3 +165,30 @@ Setelah permainan selesai, program menanyakan apakah pemain ingin bermain lagi.
 - Jika memilih y, program kembali ke menu utama.
 - Jika memilih selain y, program menampilkan pesan terima kasih dan mengakhiri permainan.
 
+## 6. DAFTAR KONTRIBUTOR
+
+Berikut adalah anggota kelompok yang berkontribusi dalam
+pembuatan dan pengembangan program Game Tebak Angka.
+
+| No. | Nama Lengkap | NIM | Akun GitHub | Peran |
+|---|---|---|---|---|
+| 1 | Nesta Maldini Kaka Pirlo Ranti | 260211060091 | [xinx-tech](https://github.com/xinx-tech) | Project Maintainer |
+| 2 | Reylan Rian Robertson Montolalu | 260211060094 | [Yyernair](https://github.com/Yyernair) | Contributor |
+| 3 | Exel Christofel Damopoli | 260211060118 | [exelchristofeldamopoli-png](https://github.com/exelchristofeldamopoli-png) | Contributor |
+
+### Pembagian Kontribusi
+
+1. *Nesta Maldini Kaka Pirlo Ranti*
+   - Sebagai Project Maintainer.
+   - Mengelola repository utama.
+   - Mengatur dan menggabungkan perubahan dari anggota kelompok.
+
+2. *Reylan Rian Robertson Montolalu*
+   - Sebagai Contributor.
+   - Berkontribusi dalam penyusunan dokumentasi.
+   - Melakukan commit perubahan README.md.
+
+3. *Exel Christofel Damopoli*
+   - Sebagai Contributor.
+   - Berkontribusi dalam penyusunan dokumentasi.
+   - Melakukan commit perubahan README.md.
