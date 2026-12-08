@@ -53,7 +53,7 @@ Pastikan seluruh file program tersedia di dalam folder proyek.
 Berikut langkah-langkah menjalankan Game Tebak Angka:
 1. Pastikan Python sudah terinstal.
 2. Buka folder proyek Game Tebak Angka.
-3. Buka file program Python utama menggunakan Visual Studio Code.
+3. Buka file program Python utama (merging) menggunakan Visual Studio Code.
 4. Buka terminal pada folder proyek.
 5. Klik tombol Run di Visual Studio Code
 
