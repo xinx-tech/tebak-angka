@@ -59,7 +59,7 @@ Berikut langkah-langkah menjalankan Game Tebak Angka:
 
 ## Dokumentasi Teknis
 
-### 6.2 Flowchart
+### Flowchart
 
 ```mermaid
 flowchart TD
