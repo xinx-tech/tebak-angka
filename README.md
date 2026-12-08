@@ -48,3 +48,120 @@ Buka folder proyek yang sudah diunduh menggunakan Visual Studio Code.
 Langkah 5: Persiapkan Program
 
 Pastikan seluruh file program tersedia di dalam folder proyek.
+
+## PANDUAN MENJALANKAN PROGRAM
+Berikut langkah-langkah menjalankan Game Tebak Angka:
+1. Pastikan Python sudah terinstal.
+2. Buka folder proyek Game Tebak Angka.
+3. Buka file program Python utama menggunakan Visual Studio Code.
+4. Buka terminal pada folder proyek.
+5. Klik tombol Run di Visual Studio Code
+
+## Dokumentasi Teknis
+
+### 6.2 Flowchart
+
+```mermaid
+flowchart TD
+    A([Mulai]) --> B[Tampilkan Menu Utama]
+    B --> C{Pilihan Menu}
+
+    C -->|1. Mulai Game| D[Buat angka rahasia 1-100]
+    C -->|2. Cara Bermain| E[Tampilkan aturan permainan]
+    C -->|3. Keluar| Z([Selesai])
+    C -->|Pilihan tidak valid| B
+
+    E --> B
+
+    D --> F[Atur percobaan = 0 dan maksimal = 7]
+    F --> G[Masukkan angka tebakan]
+    G --> H{Input valid?}
+
+    H -->|Tidak| I[Tampilkan pesan kesalahan]
+    I --> G
+
+    H -->|Ya| J[Tambah jumlah percobaan]
+    J --> K{Bandingkan tebakan dengan angka rahasia}
+
+    K -->|Benar| L[Hitung skor]
+    L --> M[Tampilkan hasil dan skor]
+
+    K -->|Terlalu kecil| N[Tampilkan petunjuk terlalu kecil]
+    K -->|Terlalu besar| O[Tampilkan petunjuk terlalu besar]
+
+    N --> P{Percobaan masih tersisa?}
+    O --> P
+
+    P -->|Ya| G
+    P -->|Tidak| Q[Tampilkan angka rahasia dan skor 0]
+
+    M --> R{Mau bermain lagi?}
+    Q --> R
+
+    R -->|Ya| B
+    R -->|Tidak| Z
+```
+
+## Penjelasan flowchart
+Berikut penjelasan alur kerja program berdasarkan flowchart di atas.
+
+1. Mulai dan menampilkan menu utama
+
+Program dimulai dengan menampilkan menu utama yang terdiri dari tiga pilihan:
+- Mulai Game.
+- Cara Bermain.
+- Keluar.
+Pengguna memilih salah satu menu yang tersedia.
+
+2. Memproses pilihan menu
+
+Program memeriksa pilihan pengguna.
+- Jika memilih angka 1, program memulai permainan.
+- Jika memilih angka 2, program menampilkan aturan permainan.
+- Jika memilih angka 3, program mengakhiri permainan.
+- Jika pilihan tidak sesuai, program menampilkan menu utama kembali.
+3. Membuat angka rahasia
+
+Ketika permainan dimulai, komputer menghasilkan sebuah angka rahasia secara acak menggunakan fungsi random.randint(1, 100). Angka tersebut berada dalam rentang 1 sampai 100.
+
+4. Mengatur jumlah percobaan
+
+Program mengatur jumlah percobaan awal menjadi 0 dengan batas maksimal sebanyak 7 kali. Setelah itu, pemain diminta memasukkan angka tebakan.
+
+5. Memeriksa validitas input
+
+Program memeriksa apakah masukan pemain berupa angka bulat dalam rentang 1–100.
+- Jika input tidak valid, program menampilkan pesan kesalahan dan meminta pemain memasukkan angka kembali.
+- Jika input valid, jumlah percobaan akan bertambah satu.
+Input yang tidak valid tidak mengurangi kesempatan pemain.
+
+6. Membandingkan angka tebakan
+
+Program membandingkan angka yang dimasukkan pemain dengan angka rahasia.
+
+Terdapat tiga kemungkinan:
+- Benar: Tebakan sesuai dengan angka rahasia. Program menghitung skor dan menampilkan hasil permainan.
+- Terlalu kecil: Angka tebakan lebih kecil daripada angka rahasia. Program memberikan petunjuk agar pemain menebak angka yang lebih besar.
+- Terlalu besar: Angka tebakan lebih besar daripada angka rahasia. Program memberikan petunjuk agar pemain menebak angka yang lebih kecil.
+7. Memeriksa sisa percobaan
+
+Jika tebakan belum benar, program memeriksa apakah pemain masih memiliki kesempatan.
+- Jika masih ada kesempatan, pemain diminta memasukkan tebakan kembali.
+- Jika sudah mencapai 7 kali percobaan, program menampilkan angka rahasia dan memberikan skor 0.
+8. Menghitung dan menampilkan skor
+
+Jika pemain berhasil menebak angka dengan benar, program menghitung skor berdasarkan jumlah percobaan yang digunakan.
+
+Rumus yang digunakan:
+\[
+\text{Skor}=(7-\text{Percobaan}+1)\times 10
+\]
+
+Semakin sedikit percobaan yang digunakan, semakin tinggi skor yang diperoleh.
+
+9. Menanyakan apakah ingin bermain lagi
+
+Setelah permainan selesai, program menanyakan apakah pemain ingin bermain lagi.
+- Jika memilih y, program kembali ke menu utama.
+- Jika memilih selain y, program menampilkan pesan terima kasih dan mengakhiri permainan.
+
